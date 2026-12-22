@@ -1,0 +1,65 @@
+{
+  "raw_rows": 70000,
+  "cleaned_rows": 68511,
+  "removed_rows": 1489,
+  "retained_pct": 97.87,
+  "cardio_0": 34611,
+  "cardio_1": 33900,
+  "cardio_rate_pct": 49.48,
+  "age_mean": 53.29,
+  "age_std": 6.76,
+  "ap_hi_mean": 126.68,
+  "ap_lo_mean": 81.3,
+  "bmi_mean": 27.43,
+  "bp_cat_rates": {
+    "0": 22.14,
+    "1": 37.93,
+    "2": 75.28,
+    "3": 84.69
+  },
+  "chol_rates": {
+    "1": 43.55,
+    "2": 59.64,
+    "3": 76.24
+  },
+  "gluc_rates": {
+    "1": 47.57,
+    "2": 58.84,
+    "3": 61.74
+  },
+  "age_group_rates": {
+    "<45岁": 29.27,
+    "45-49岁": 42.83,
+    "50-54岁": 45.85,
+    "55-59岁": 56.07,
+    "≥60岁": 66.72
+  },
+  "top_spearman_with_cardio": {
+    "ap_hi": 0.4519,
+    "map": 0.4327,
+    "bp_category": 0.4208,
+    "metabolic_risk_score": 0.3857,
+    "pulse_pressure": 0.3579,
+    "ap_lo": 0.3567,
+    "age_years": 0.2361,
+    "cholesterol": 0.215
+  },
+  "raw_spearman_signed": {
+    "ap_hi": 0.4519,
+    "map": 0.4327,
+    "bp_category": 0.4208,
+    "metabolic_risk_score": 0.3857,
+    "pulse_pressure": 0.3579,
+    "ap_lo": 0.3567,
+    "age_years": 0.2361,
+    "cholesterol": 0.215,
+    "bmi": 0.1976,
+    "weight": 0.1807,
+    "gluc": 0.0915,
+    "is_male": 0.007,
+    "alco": -0.0086,
+    "height": -0.0126,
+    "smoke": -0.0163,
+    "active": -0.0376
+  }
+}

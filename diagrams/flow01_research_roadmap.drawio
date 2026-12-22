@@ -1,0 +1,39 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T01:30:00.000Z" agent="CQUT-CourseDesign" version="24.7.17">
+  <diagram id="d1" name="整体研究技术路线图">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z1" value="第一阶段：问题定义与数据采集" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F6F9;strokeColor=#B8C4CE;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=12;fontColor=#2E4057;" vertex="1" parent="1"><mxGeometry x="30" y="20" width="1080" height="120" as="geometry"/></mxCell>
+        <mxCell id="n1" value="Kaggle 公开心血管体检数据&#xa;(cardio_train.csv，70,000 条 × 12 特征)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E4057;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="60" y="55" width="300" height="65" as="geometry"/></mxCell>
+        <mxCell id="n2" value="数据质量核查与字段定义&#xa;(缺失值、重复记录与生理量纲校验)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=12;" vertex="1" parent="1"><mxGeometry x="420" y="55" width="300" height="65" as="geometry"/></mxCell>
+        <mxCell id="n3" value="明确二分类风险预测目标&#xa;(cardio ∈ {0, 1}，样本均衡)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=12;" vertex="1" parent="1"><mxGeometry x="780" y="55" width="300" height="65" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="z2" value="第二阶段：数据清洗、特征工程与探索性分析（EDA）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F8F6;strokeColor=#B8C4CE;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=12;fontColor=#2E4057;" vertex="1" parent="1"><mxGeometry x="30" y="160" width="1080" height="130" as="geometry"/></mxCell>
+        <mxCell id="n4" value="生理异常值清洗&#xa;剔除血压倒挂/极端值/重复记录&#xa;保留 68,511 条有效样本 (97.87%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B8A72;fontSize=12;" vertex="1" parent="1"><mxGeometry x="60" y="198" width="300" height="72" as="geometry"/></mxCell>
+        <mxCell id="n5" value="临床衍生特征构造&#xa;BMI、脉压差、平均动脉压(MAP)&#xa;血压分级、代谢风险复合分" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B8A72;fontSize=12;" vertex="1" parent="1"><mxGeometry x="420" y="198" width="300" height="72" as="geometry"/></mxCell>
+        <mxCell id="n6" value="多维探索性数据分析(EDA)&#xa;年龄/血压/血脂/血糖/生活习惯&#xa;患病率分层与 Spearman 相关性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B8A72;fontSize=12;" vertex="1" parent="1"><mxGeometry x="780" y="198" width="300" height="72" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="z3" value="第三阶段：多模型构建、5 折交叉验证调优与性能对比" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F6F9;strokeColor=#B8C4CE;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=12;fontColor=#2E4057;" vertex="1" parent="1"><mxGeometry x="30" y="310" width="1080" height="145" as="geometry"/></mxCell>
+        <mxCell id="n7" value="分层划分数据集 (8:2)&#xa;训练集 54,808 / 测试集 13,703&#xa;仅在训练集 fit 标准化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E4057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="60" y="350" width="225" height="82" as="geometry"/></mxCell>
+        <mxCell id="n8" value="5 类经典模型并行构建&#xa;LR / DT / RF / XGBoost / LightGBM&#xa;(默认基线 vs 5折CV网格调参)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E4057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="330" y="350" width="265" height="82" as="geometry"/></mxCell>
+        <mxCell id="n9" value="多维指标科学评估&#xa;Acc / Prec / Rec / F1 / AUC&#xa;ROC 与 PR 曲线对比" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=12;" vertex="1" parent="1"><mxGeometry x="640" y="350" width="215" height="82" as="geometry"/></mxCell>
+        <mxCell id="n10" value="优选核心模型&#xa;XGBoost (AUC=0.8031)&#xa;阈值灵敏度分析" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF3F7;strokeColor=#2E4057;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="350" width="180" height="82" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n8" target="n9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n9" target="n10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="z4" value="第四阶段：SHAP 可解释性分析与临床筛查决策支持" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6F4;strokeColor=#B8C4CE;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=12;fontColor=#2E4057;" vertex="1" parent="1"><mxGeometry x="30" y="475" width="1080" height="125" as="geometry"/></mxCell>
+        <mxCell id="n11" value="TreeSHAP 全局特征归因&#xa;收缩压/年龄/胆固醇 Top 特征排序&#xa;蜂群图与非线性依赖分析" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85D4B;fontSize=12;" vertex="1" parent="1"><mxGeometry x="60" y="512" width="310" height="68" as="geometry"/></mxCell>
+        <mxCell id="n12" value="典型个体局部可解释性分析&#xa;高风险患者 vs 低风险健康人&#xa;个体化风险因子正向/负向量化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85D4B;fontSize=12;" vertex="1" parent="1"><mxGeometry x="425" y="512" width="300" height="68" as="geometry"/></mxCell>
+        <mxCell id="n13" value="临床初筛建议与研究结论&#xa;阈值下调至 0.42 提升查全率&#xa;输出规范设计报告与可复现代码" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF7F5;strokeColor=#B85D4B;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="780" y="512" width="300" height="68" as="geometry"/></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n10" target="n11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n11" target="n12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2E4057;" edge="1" parent="1" source="n12" target="n13"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

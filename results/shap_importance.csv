@@ -1,0 +1,17 @@
+﻿feature,feature_cn,mean_abs_shap,share_pct
+ap_hi,收缩压 (ap_hi),0.64652,37.57
+age_years,年龄 (age_years),0.26941,15.66
+cholesterol,胆固醇等级 (cholesterol),0.16749,9.73
+metabolic_risk_score,代谢风险复合分,0.12446,7.23
+map,平均动脉压 (MAP),0.10594,6.16
+bp_category,血压分级 (bp_category),0.08135,4.73
+active,规律运动 (active),0.06345,3.69
+bmi,身体质量指数 (BMI),0.062,3.6
+weight,体重 (weight),0.04895,2.84
+gluc,血糖等级 (gluc),0.04231,2.46
+pulse_pressure,脉压差 (pulse_pressure),0.02772,1.61
+alco,饮酒习惯 (alco),0.02284,1.33
+smoke,吸烟习惯 (smoke),0.02221,1.29
+height,身高 (height),0.02055,1.19
+is_male,性别-男性 (is_male),0.00979,0.57
+ap_lo,舒张压 (ap_lo),0.0058,0.34

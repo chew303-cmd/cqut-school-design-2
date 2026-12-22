@@ -1,0 +1,157 @@
+{
+  "best_model_name": "XGBoost",
+  "sample_size": 3000,
+  "base_value_logit": -0.0217,
+  "top5_features": [
+    {
+      "feature": "ap_hi",
+      "feature_cn": "收缩压 (ap_hi)",
+      "mean_abs_shap": 0.6465200185775757,
+      "share_pct": 37.56999969482422
+    },
+    {
+      "feature": "age_years",
+      "feature_cn": "年龄 (age_years)",
+      "mean_abs_shap": 0.26941001415252686,
+      "share_pct": 15.65999984741211
+    },
+    {
+      "feature": "cholesterol",
+      "feature_cn": "胆固醇等级 (cholesterol)",
+      "mean_abs_shap": 0.16749000549316406,
+      "share_pct": 9.729999542236328
+    },
+    {
+      "feature": "metabolic_risk_score",
+      "feature_cn": "代谢风险复合分",
+      "mean_abs_shap": 0.12445999681949615,
+      "share_pct": 7.230000019073486
+    },
+    {
+      "feature": "map",
+      "feature_cn": "平均动脉压 (MAP)",
+      "mean_abs_shap": 0.10593999922275543,
+      "share_pct": 6.159999847412109
+    }
+  ],
+  "high_risk_case": {
+    "true_cardio": 1,
+    "pred_prob": 0.8797,
+    "features": {
+      "age_years": 57.8,
+      "is_male": 1.0,
+      "height": 174.0,
+      "weight": 87.0,
+      "bmi": 28.74,
+      "ap_hi": 170.0,
+      "ap_lo": 100.0,
+      "pulse_pressure": 70.0,
+      "map": 123.33,
+      "bp_category": 3.0,
+      "cholesterol": 2.0,
+      "gluc": 1.0,
+      "smoke": 0.0,
+      "alco": 0.0,
+      "active": 1.0,
+      "metabolic_risk_score": 2.0
+    },
+    "top_contributions": [
+      [
+        "ap_hi",
+        "收缩压 (ap_hi)",
+        1.2547,
+        170.0
+      ],
+      [
+        "map",
+        "平均动脉压 (MAP)",
+        0.2272,
+        123.33
+      ],
+      [
+        "bp_category",
+        "血压分级 (bp_category)",
+        0.1676,
+        3.0
+      ],
+      [
+        "metabolic_risk_score",
+        "代谢风险复合分",
+        0.1502,
+        2.0
+      ],
+      [
+        "pulse_pressure",
+        "脉压差 (pulse_pressure)",
+        0.0628,
+        70.0
+      ],
+      [
+        "cholesterol",
+        "胆固醇等级 (cholesterol)",
+        0.0481,
+        2.0
+      ]
+    ]
+  },
+  "low_risk_case": {
+    "true_cardio": 0,
+    "pred_prob": 0.1166,
+    "features": {
+      "age_years": 52.4,
+      "is_male": 0.0,
+      "height": 158.0,
+      "weight": 54.0,
+      "bmi": 21.63,
+      "ap_hi": 100.0,
+      "ap_lo": 80.0,
+      "pulse_pressure": 20.0,
+      "map": 86.67,
+      "bp_category": 1.0,
+      "cholesterol": 1.0,
+      "gluc": 1.0,
+      "smoke": 0.0,
+      "alco": 0.0,
+      "active": 1.0,
+      "metabolic_risk_score": 0.0
+    },
+    "top_contributions": [
+      [
+        "ap_hi",
+        "收缩压 (ap_hi)",
+        -0.9483,
+        100.0
+      ],
+      [
+        "weight",
+        "体重 (weight)",
+        -0.196,
+        54.0
+      ],
+      [
+        "bmi",
+        "身体质量指数 (BMI)",
+        -0.186,
+        21.63
+      ],
+      [
+        "map",
+        "平均动脉压 (MAP)",
+        -0.1803,
+        86.67
+      ],
+      [
+        "pulse_pressure",
+        "脉压差 (pulse_pressure)",
+        -0.1201,
+        20.0
+      ],
+      [
+        "metabolic_risk_score",
+        "代谢风险复合分",
+        -0.1142,
+        0.0
+      ]
+    ]
+  }
+}

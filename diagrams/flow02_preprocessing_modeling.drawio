@@ -1,0 +1,26 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T01:30:00.000Z" agent="CQUT-CourseDesign" version="24.7.17">
+  <diagram id="d1" name="数据预处理与多模型建模评估流程图">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z1" value="数据清洗与特征工程流水线" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#B8C4CE;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=12;fontColor=#2E4057;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="440" height="580" as="geometry"/></mxCell>
+        <mxCell id="a1" value="输入原始体检记录 (N=70,000，12 个原始特征)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E4057;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="70" y="60" width="340" height="55" as="geometry"/></mxCell>
+        <mxCell id="a2" value="重复与生理规则校验？&#xa;(身高/体重/血压范围及 ap_hi &gt; ap_lo)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="75" y="145" width="330" height="80" as="geometry"/></mxCell>
+        <mxCell id="a3" value="剔除异常记录&#xa;(1,489 条，2.13%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF4F2;strokeColor=#B85D4B;fontSize=11;" vertex="1" parent="1"><mxGeometry x="45" y="265" width="160" height="55" as="geometry"/></mxCell>
+        <mxCell id="a4" value="保留有效样本&#xa;(N=68,511，97.87%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F7F4;strokeColor=#5B8A72;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="245" y="265" width="185" height="55" as="geometry"/></mxCell>
+        <mxCell id="a5" value="衍生特征构造 (共 16 个建模特征)&#xa;BMI / 脉压差 / MAP / 血压分级 / 代谢风险分" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B8A72;fontSize=11;" vertex="1" parent="1"><mxGeometry x="70" y="365" width="340" height="65" as="geometry"/></mxCell>
+        <mxCell id="a6" value="分层 8:2 划分训练集 (54,808) 与测试集 (13,703)&#xa;数值标准化 Pipeline 仅在训练集拟合" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF3F7;strokeColor=#2E4057;fontSize=11;" vertex="1" parent="1"><mxGeometry x="70" y="475" width="340" height="65" as="geometry"/></mxCell>
+        <mxCell id="z2" value="多模型训练、交叉验证调优与 SHAP 解释闭环" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F8F9;strokeColor=#B8C4CE;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=12;fontColor=#2E4057;" vertex="1" parent="1"><mxGeometry x="500" y="20" width="600" height="580" as="geometry"/></mxCell>
+        <mxCell id="m1" value="逻辑回归 (LR) — 线性基线" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="530" y="70" width="230" height="48" as="geometry"/></mxCell>
+        <mxCell id="m2" value="决策树 (DT) — 规则单树" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="530" y="145" width="230" height="48" as="geometry"/></mxCell>
+        <mxCell id="m3" value="随机森林 (RF) — Bagging 集成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="530" y="220" width="230" height="48" as="geometry"/></mxCell>
+        <mxCell id="m4" value="XGBoost — 梯度提升树" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="530" y="295" width="230" height="48" as="geometry"/></mxCell>
+        <mxCell id="m5" value="LightGBM — 直方图叶生长" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F6D8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="530" y="370" width="230" height="48" as="geometry"/></mxCell>
+        <mxCell id="cv" value="5 折分层交叉验证网格调参&#xa;(Scoring = ROC-AUC)&#xa;对比调参前/后表现 + ROC/PR/混淆矩阵" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E4057;fontSize=11;" vertex="1" parent="1"><mxGeometry x="805" y="70" width="265" height="225" as="geometry"/></mxCell>
+        <mxCell id="sel" value="综合最优模型&#xa;XGBoost (AUC=0.8031)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EEF3F7;strokeColor=#2E4057;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="815" y="330" width="245" height="85" as="geometry"/></mxCell>
+        <mxCell id="sh" value="TreeSHAP 可解释性与阈值决策&#xa;全局重要性 / 蜂群图 / 依赖图 / 局部归因&#xa;推荐临床初筛阈值 th = 0.42" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF7F5;strokeColor=#B85D4B;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="805" y="455" width="265" height="95" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
