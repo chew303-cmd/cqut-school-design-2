@@ -1,0 +1,4 @@
+﻿case,age_years,is_male,height,weight,bmi,ap_hi,ap_lo,pulse_pressure,map,bp_category,cholesterol,gluc,smoke,alco,active,metabolic_risk_score,cardio,pred_prob
+高危真阳性,58.2,0,166,92.0,33.39,180,110,70,133.33,3,1,1,0,0,1,1,1,0.8661094
+临界灰区,53.3,0,158,74.0,29.64,121,80,41,93.67,1,1,2,0,0,0,1,0,0.41999033
+低危真阴性,40.4,0,158,77.0,30.84,110,80,30,90.0,1,1,1,0,0,1,0,0,0.09171326
