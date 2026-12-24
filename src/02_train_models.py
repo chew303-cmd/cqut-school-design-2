@@ -34,9 +34,11 @@ from lightgbm import LGBMClassifier
 warnings.filterwarnings("ignore")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.path.join(BASE_DIR, "data", "processed", "cardio_cleaned.csv")
-FIG_DIR = os.path.join(BASE_DIR, "figures")
-RES_DIR = os.path.join(BASE_DIR, "results")
+DATA_PATH = os.path.join(BASE_DIR, "data", "01", "cardio_cleaned.csv")
+OUT_DIR = os.path.join(BASE_DIR, "data", "02")
+FIG_DIR = OUT_DIR
+RES_DIR = OUT_DIR
+os.makedirs(OUT_DIR, exist_ok=True)
 
 PALETTE = {
     "deep_blue": "#2E4057",   # 深石板蓝

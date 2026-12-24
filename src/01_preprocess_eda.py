@@ -23,13 +23,12 @@ warnings.filterwarnings("ignore")
 # -----------------------------
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_PATH = os.path.join(BASE_DIR, "data", "raw", "cardio_train.csv")
-PROCESSED_PATH = os.path.join(BASE_DIR, "data", "processed", "cardio_cleaned.csv")
-FIG_DIR = os.path.join(BASE_DIR, "figures")
-RES_DIR = os.path.join(BASE_DIR, "results")
+OUT_DIR = os.path.join(BASE_DIR, "data", "01")
+PROCESSED_PATH = os.path.join(OUT_DIR, "cardio_cleaned.csv")
+FIG_DIR = OUT_DIR
+RES_DIR = OUT_DIR
 
-os.makedirs(os.path.dirname(PROCESSED_PATH), exist_ok=True)
-os.makedirs(FIG_DIR, exist_ok=True)
-os.makedirs(RES_DIR, exist_ok=True)
+os.makedirs(OUT_DIR, exist_ok=True)
 
 # 医疗科研蓝绿统一配色体系
 PALETTE = {
