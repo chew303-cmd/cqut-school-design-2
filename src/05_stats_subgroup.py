@@ -2,13 +2,14 @@
 """
 05_stats_subgroup.py
 轻量补充分析：不重新训练模型、不重算 SHAP，只复用清洗后数据与测试集预测概率。
-输出：
-  results/group_stats_test.csv          患病组/未患病组描述统计与显著性检验
-  results/subgroup_metrics.csv          XGBoost 亚组稳健性指标（性别/年龄/血压/BMI）
-  results/threshold_detail.csv          阈值 0.30–0.65 的筛查指标明细
-  results/typical_cases.csv             3 个典型个体
-  results/extra_stats.json              供报告脚本引用的补充统计量
-  figures/fig20_subgroup_robustness.png 亚组稳健性对比图
+输出（均写入 data/05/）：
+  group_stats_test.csv          患病组/未患病组描述统计与显著性检验
+  subgroup_metrics.csv          XGBoost 亚组稳健性指标（性别/年龄/血压/BMI）
+  threshold_detail.csv          阈值 0.30–0.65 的筛查指标明细
+  typical_cases.csv             3 个典型个体
+  extra_stats.json              供报告引用的补充统计量
+  calibration_deciles.csv       预测概率十分位校准表
+  fig20_subgroup_robustness.png 亚组稳健性对比图
 """
 import json, os
 import numpy as np
@@ -20,9 +21,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(BASE, "results"); FIG = os.path.join(BASE, "figures")
-df = pd.read_csv(os.path.join(BASE, "data/processed/cardio_cleaned.csv"))
-te = pd.read_csv(os.path.join(RES, "test_predictions.csv"))
+DATA_01 = os.path.join(BASE, "data", "01")
+DATA_02 = os.path.join(BASE, "data", "02")
+OUT_DIR = os.path.join(BASE, "data", "05")
+os.makedirs(OUT_DIR, exist_ok=True)
+RES = OUT_DIR
+FIG = OUT_DIR
+df = pd.read_csv(os.path.join(DATA_01, "cardio_cleaned.csv"))
+te = pd.read_csv(os.path.join(DATA_02, "test_predictions.csv"))
 
 def fp(p):
     return "<0.001" if p < 0.001 else f"{p:.3f}"

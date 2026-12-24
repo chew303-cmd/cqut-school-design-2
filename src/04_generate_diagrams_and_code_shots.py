@@ -16,10 +16,10 @@ from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 from PIL import Image, ImageDraw, ImageFont
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIG_DIR = os.path.join(BASE_DIR, "figures")
-DIAG_DIR = os.path.join(BASE_DIR, "diagrams")
-os.makedirs(FIG_DIR, exist_ok=True)
-os.makedirs(DIAG_DIR, exist_ok=True)
+OUT_DIR = os.path.join(BASE_DIR, "data", "04")
+FIG_DIR = OUT_DIR
+DIAG_DIR = OUT_DIR
+os.makedirs(OUT_DIR, exist_ok=True)
 
 plt.rcParams["font.sans-serif"] = ["Noto Sans CJK SC", "WenQuanYi Zen Hei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False

@@ -35,19 +35,22 @@ cvd-risk-prediction/
 ├── requirements.txt
 ├── data/
 │   ├── raw/cardio_train.csv          # 原始 70,000 条数据
-│   └── processed/cardio_cleaned.csv  # 清洗后 68,511 条
+│   ├── 01/                           # 01_preprocess_eda.py 的清洗数据、统计表与 EDA 图
+│   ├── 02/                           # 02_train_models.py 的模型、预测结果与评估图
+│   ├── 03/                           # 03_shap_analysis.py 的 SHAP 结果与图表
+│   ├── 04/                           # 04_generate_diagrams_and_code_shots.py 的流程图与代码截图
+│   └── 05/                           # 05_stats_subgroup.py 的亚组统计、阈值明细与图 20
 ├── src/
 │   ├── 01_preprocess_eda.py
 │   ├── 02_train_models.py
 │   ├── 03_shap_analysis.py
 │   ├── 04_generate_diagrams_and_code_shots.py
-│   └── build_report.py
+│   └── 05_stats_subgroup.py
 ├── notebooks/cvd_risk_prediction.ipynb
-├── figures/                          # 全部 300 dpi 图表与代码截图
-├── diagrams/                         # 可编辑 .drawio 流程图源文件
-├── results/                          # 模型对比、调参、SHAP 结果
 └── report/                           # Word + PDF 课程设计报告
 ```
+
+各脚本再次运行时，会把清洗数据、结果表、图表、流程图和代码截图写入对应的 `data/01`–`data/05`。后续脚本从上一阶段目录读取输入，例如 `02` 读取 `data/01/cardio_cleaned.csv`，`03` 与 `05` 读取 `data/02/` 中的模型和测试集预测。
 
 ## 环境安装与运行
 
@@ -62,7 +65,7 @@ python src/01_preprocess_eda.py
 python src/02_train_models.py
 python src/03_shap_analysis.py
 python src/04_generate_diagrams_and_code_shots.py
-python src/build_report.py
+python src/05_stats_subgroup.py
 ```
 
 数据已随仓库提供于 `data/raw/`；如需重新下载：
@@ -74,11 +77,12 @@ python -c "import kagglehub, shutil; p=kagglehub.dataset_download('sulianova/car
 
 ## 主要图表说明
 
-- `fig01`–`fig09`：探索性分析（目标分布、血压清洗、年龄、BMI、胆固醇/血糖、生活习惯、相关性、核密度）
-- `fig10`–`fig15`：模型对比、调参前后、超参数敏感性、ROC/PR、混淆矩阵、阈值权衡
-- `fig16`–`fig19`：SHAP 重要性、蜂群图、依赖图、典型个体归因
-- `flow01` / `flow02`：整体技术路线图、预处理与建模流程图（配套 `diagrams/*.drawio`）
-- `code01`–`code04`：PyCharm 浅色主题风格核心代码截图
+- `fig01`–`fig09`：探索性分析（目标分布、血压清洗、年龄、BMI、胆固醇/血糖、生活习惯、相关性、核密度），位于 `data/01/`
+- `fig10`–`fig15`：模型对比、调参前后、超参数敏感性、ROC/PR、混淆矩阵、阈值权衡，位于 `data/02/`
+- `fig16`–`fig19`：SHAP 重要性、蜂群图、依赖图、典型个体归因，位于 `data/03/`
+- `flow01` / `flow02`：整体技术路线图、预处理与建模流程图（配套 `data/04/*.drawio`）
+- `code01`–`code04`：PyCharm 浅色主题风格核心代码截图，位于 `data/04/`；报告使用的深色截图位于 `data/04/dark/`
+- `fig20`：亚组稳健性对比图，位于 `data/05/`
 
 ## 许可证
 

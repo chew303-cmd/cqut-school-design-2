@@ -20,8 +20,11 @@ import shap
 warnings.filterwarnings("ignore")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIG_DIR = os.path.join(BASE_DIR, "figures")
-RES_DIR = os.path.join(BASE_DIR, "results")
+IN_DIR = os.path.join(BASE_DIR, "data", "02")
+OUT_DIR = os.path.join(BASE_DIR, "data", "03")
+FIG_DIR = OUT_DIR
+RES_DIR = OUT_DIR
+os.makedirs(OUT_DIR, exist_ok=True)
 
 PALETTE = {
     "deep_blue": "#2E4057",
@@ -76,13 +79,13 @@ CN_LABELS = {
 # 1. 加载最优模型与测试集抽样
 # -----------------------------
 print("[1/4] 加载最优模型与测试集...")
-with open(os.path.join(RES_DIR, "best_model.pkl"), "rb") as f:
+with open(os.path.join(IN_DIR, "best_model.pkl"), "rb") as f:
     bundle = pickle.load(f)
 best_model_name = bundle["best_model_name"]
 model = bundle["model"]
 feature_cols = bundle["feature_cols"]
 
-test_df = pd.read_csv(os.path.join(RES_DIR, "test_predictions.csv"))
+test_df = pd.read_csv(os.path.join(IN_DIR, "test_predictions.csv"))
 # 在测试集上按目标变量分层抽样 3000 条样本计算精确 TreeSHAP
 sample_n = min(3000, len(test_df))
 sample_df = pd.concat([
