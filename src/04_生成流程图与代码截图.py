@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-04_generate_diagrams_and_code_shots.py
+04_生成流程图与代码截图.py
 生成：
 1. 两张 Draw.io / Visio 工程制图风格的学术流程图（同时输出可编辑 .drawio XML 与 300 dpi PNG）
 2. 四张 PyCharm / IntelliJ IDEA 浅色主题风格的核心代码+关键注释高清截图（300 dpi PNG）
@@ -472,9 +472,9 @@ imp_df = pd.DataFrame({
 }).sort_values("mean_abs_shap", ascending=False)
 '''
 
-render_pycharm_screenshot("01_preprocess_eda.py", "01_preprocess_eda.py", 78, code1, os.path.join(FIG_DIR, "code01_preprocess.png"))
-render_pycharm_screenshot("01_preprocess_eda.py", "01_preprocess_eda.py", 125, code2, os.path.join(FIG_DIR, "code02_feature_eng.png"))
-render_pycharm_screenshot("02_train_models.py", "02_train_models.py", 118, code3, os.path.join(FIG_DIR, "code03_gridsearch.png"))
-render_pycharm_screenshot("03_shap_analysis.py", "03_shap_analysis.py", 82, code4, os.path.join(FIG_DIR, "code04_shap.png"))
+render_pycharm_screenshot("01_数据清洗与探索性分析.py", "01_数据清洗与探索性分析.py", 78, code1, os.path.join(FIG_DIR, "code01_preprocess.png"))
+render_pycharm_screenshot("01_数据清洗与探索性分析.py", "01_数据清洗与探索性分析.py", 125, code2, os.path.join(FIG_DIR, "code02_feature_eng.png"))
+render_pycharm_screenshot("02_模型训练与调参对比.py", "02_模型训练与调参对比.py", 118, code3, os.path.join(FIG_DIR, "code03_gridsearch.png"))
+render_pycharm_screenshot("03_SHAP可解释性分析.py", "03_SHAP可解释性分析.py", 82, code4, os.path.join(FIG_DIR, "code04_shap.png"))
 
 print("全部 4 张 PyCharm 浅色风格高清代码截图生成完成！")

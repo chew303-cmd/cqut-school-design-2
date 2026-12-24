@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-05_stats_subgroup.py
+05_亚组统计与稳健性检验.py
 轻量补充分析：不重新训练模型、不重算 SHAP，只复用清洗后数据与测试集预测概率。
 输出（均写入 data/05/）：
   group_stats_test.csv          患病组/未患病组描述统计与显著性检验

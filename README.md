@@ -35,17 +35,17 @@ cvd-risk-prediction/
 ├── requirements.txt
 ├── data/
 │   ├── raw/cardio_train.csv          # 原始 70,000 条数据
-│   ├── 01/                           # 01_preprocess_eda.py 的清洗数据、统计表与 EDA 图
-│   ├── 02/                           # 02_train_models.py 的模型、预测结果与评估图
-│   ├── 03/                           # 03_shap_analysis.py 的 SHAP 结果与图表
-│   ├── 04/                           # 04_generate_diagrams_and_code_shots.py 的流程图与代码截图
-│   └── 05/                           # 05_stats_subgroup.py 的亚组统计、阈值明细与图 20
+│   ├── 01/                           # 01_数据清洗与探索性分析.py 的清洗数据、统计表与 EDA 图
+│   ├── 02/                           # 02_模型训练与调参对比.py 的模型、预测结果与评估图
+│   ├── 03/                           # 03_SHAP可解释性分析.py 的 SHAP 结果与图表
+│   ├── 04/                           # 04_生成流程图与代码截图.py 的流程图与代码截图
+│   └── 05/                           # 05_亚组统计与稳健性检验.py 的亚组统计、阈值明细与图 20
 ├── src/
-│   ├── 01_preprocess_eda.py
-│   ├── 02_train_models.py
-│   ├── 03_shap_analysis.py
-│   ├── 04_generate_diagrams_and_code_shots.py
-│   └── 05_stats_subgroup.py
+│   ├── 01_数据清洗与探索性分析.py
+│   ├── 02_模型训练与调参对比.py
+│   ├── 03_SHAP可解释性分析.py
+│   ├── 04_生成流程图与代码截图.py
+│   └── 05_亚组统计与稳健性检验.py
 ├── notebooks/cvd_risk_prediction.ipynb
 └── report/                           # Word + PDF 课程设计报告
 ```
@@ -61,11 +61,11 @@ source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
 
 # 依次运行（也可直接打开 Notebook）
-python src/01_preprocess_eda.py
-python src/02_train_models.py
-python src/03_shap_analysis.py
-python src/04_generate_diagrams_and_code_shots.py
-python src/05_stats_subgroup.py
+python src/01_数据清洗与探索性分析.py
+python src/02_模型训练与调参对比.py
+python src/03_SHAP可解释性分析.py
+python src/04_生成流程图与代码截图.py
+python src/05_亚组统计与稳健性检验.py
 ```
 
 数据已随仓库提供于 `data/raw/`；如需重新下载：
